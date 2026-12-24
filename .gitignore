@@ -1,0 +1,15 @@
+ai回复.md
+.local/
+.work/
+.tmp/
+tmp/
+build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log

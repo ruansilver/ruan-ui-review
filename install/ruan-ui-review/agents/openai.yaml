@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ruan UI Review"
+  short_description: "只读复核已有前端交互，整理可编辑、可交接的迭代需求文档"
+  default_prompt: "使用 $ruan-ui-review 只读复核当前项目的前端交互，找出可合并的操作和视图，生成迭代需求，保留既有能力和设计意图。"
+policy:
+  allow_implicit_invocation: false
