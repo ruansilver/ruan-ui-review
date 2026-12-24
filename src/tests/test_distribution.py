@@ -27,7 +27,7 @@ class DistributionTests(unittest.TestCase):
             from install import artifact_hash, verify
             meta = verify(ROOT / "install")
             self.assertEqual(meta["skill_name"], NAME)
-            self.assertEqual(meta["version"], "1.0.0")
+            self.assertEqual(meta["version"], "1.1.0")
             self.assertEqual(meta["artifact_sha256"], artifact_hash(ROOT / "src" / NAME))
         finally:
             sys.path.pop(0)
@@ -80,7 +80,17 @@ class DistributionTests(unittest.TestCase):
 
     def test_manifest_design_points_to_approved_version(self):
         meta = json.loads((ROOT / "install/.release.json").read_text(encoding="utf-8"))
-        self.assertEqual(meta["design_document"], "design/versions/1.0.0.md")
+        self.assertEqual(meta["design_document"], "design/versions/1.1.0.md")
+
+    def test_quality_rules_are_explicit(self):
+        entry = (ROOT / "src" / NAME / "SKILL.md").read_text(encoding="utf-8")
+        principles = (ROOT / "src" / NAME / "references/review-principles.md").read_text(encoding="utf-8")
+        requirements = (ROOT / "src" / NAME / "references/requirements.md").read_text(encoding="utf-8")
+        self.assertIn("现状证据中找到对应的旧操作", entry)
+        self.assertIn("原本已经存在的能力只能写成保留项", principles)
+        self.assertIn("输入目录也不得包含目标资料仓", entry)
+        self.assertIn("归档清单.json", requirements)
+        self.assertIn("UI-007", requirements)
 
     def test_build_rejects_corrupted_existing_release(self):
         with tempfile.TemporaryDirectory() as tmp:

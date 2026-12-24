@@ -1,6 +1,6 @@
 # ruan-ui-review
 
-**v1.0.0** · 只读复核功能边界已确定的存量前端。
+**v1.1.0** · 只读复核功能边界已确定的存量前端。
 
 核心原则是“语义收束”。以用户任务为单位合并重复表达，让系统承担已经可以确定的执行细节，保留仍需用户决定的时机、对象、参数、授权和后果。结果以减少理解、决定、操作、导航、记忆和查找负担衡量，不以少几个按钮衡量。
 
@@ -70,4 +70,4 @@ python3 -B src/build_release.py --verify
 python3 -B -m unittest discover -s src/tests -v
 ```
 
-结构验证使用本机 `skill-creator` 的 `quick_validate.py`。行为评测、真实项目试用和与 `ruan-dev-skills` 的兼容性结论记录在 `reports/1.0.0.md`。
+结构验证使用本机 `skill-creator` 的 `quick_validate.py`。行为评测、真实项目试用和与 `ruan-dev-skills` 的兼容性结论记录在 `reports/1.1.0.md`。v1.1.0 额外修复了消除项必须有现状证据、交接源不得包含资料仓及来源保留名、不可用资料仓路径的处理，以及需求短例不足的问题。

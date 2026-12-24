@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "design_document": "design/versions/1.0.0.md",
+  "version": "1.1.0",
+  "design_document": "design/versions/1.1.0.md",
   "skill_name": "ruan-ui-review",
-  "design_sha256": "5e627c18604f781ac93ce159c00ab5c993b5ec6aaf6c2b26cdd1e7a51f88e13d",
-  "artifact_sha256": "6b60bbcf61a4645f7ceb7e8a96d9d092f9469aa173d768d76ad1551e3b981715"
+  "design_sha256": "a9252e9f69153f860606126545c0637d891f42da43db92afbd6f97bf36599097",
+  "artifact_sha256": "06bb8bafb647f2a6d9a1e46dd25adc25bf4dbaa1c961550eec0c3b68ba76d344"
 }
