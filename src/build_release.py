@@ -98,18 +98,38 @@ def validate_runtime(root, version):
 
 
 def publish(meta):
+    if INSTALL.is_symlink():
+        raise ValueError(f"install 不能是符号链接 {INSTALL}")
     INSTALL.mkdir(parents=True, exist_ok=True)
+    for existing in (INSTALL / NAME, INSTALL / ".release.json"):
+        if existing.is_symlink():
+            raise ValueError(f"成品不能是符号链接 {existing}")
+    if (INSTALL / NAME).exists() or (INSTALL / ".release.json").exists():
+        verify(INSTALL)
     with tempfile.TemporaryDirectory(dir=INSTALL, prefix=".build-") as temp:
         stage = Path(temp)
         shutil.copytree(SOURCE, stage / NAME)
         (stage / ".release.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         verify(stage)
-        for name in (NAME, ".release.json"):
-            dest = INSTALL / name
-            backup = stage / f"previous-{name}"
-            if dest.exists():
-                dest.rename(backup)
-            (stage / name).rename(dest)
+        moved, added = [], []
+        try:
+            for name in (NAME, ".release.json"):
+                dest = INSTALL / name
+                backup = stage / f"previous-{name}"
+                if dest.exists():
+                    dest.rename(backup)
+                    moved.append((backup, dest))
+                (stage / name).rename(dest)
+                added.append(dest)
+            verify(INSTALL)
+        except BaseException:
+            for dest in added:
+                if dest.exists():
+                    dest.rename(stage / dest.name)
+            for backup, dest in moved:
+                if backup.exists():
+                    backup.rename(dest)
+            raise
 
 
 def main():

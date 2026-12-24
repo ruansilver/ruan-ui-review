@@ -82,6 +82,34 @@ class DistributionTests(unittest.TestCase):
         meta = json.loads((ROOT / "install/.release.json").read_text(encoding="utf-8"))
         self.assertEqual(meta["design_document"], "design/versions/1.0.0.md")
 
+    def test_build_rejects_corrupted_existing_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            for name in ("src", "design", "install"):
+                shutil.copytree(ROOT / name, base / name)
+            manifest = base / "install/.release.json"
+            manifest.write_text("{}\n", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, "-B", base / "src/build_release.py", "--build"],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(manifest.read_text(encoding="utf-8"), "{}\n")
+
+    def test_build_rejects_install_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            for name in ("src", "design"):
+                shutil.copytree(ROOT / name, base / name)
+            real_install = base / "real-install"
+            shutil.copytree(ROOT / "install", real_install)
+            (base / "install").symlink_to(real_install, target_is_directory=True)
+            result = subprocess.run(
+                [sys.executable, "-B", base / "src/build_release.py", "--build"],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
